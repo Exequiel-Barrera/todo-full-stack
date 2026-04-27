@@ -1,12 +1,12 @@
 import express from 'express'
 import * as Path from 'node:path'
-import tasksRoutes from './routes/tasks'
+import tasksRoutes from './routes/tasks.ts'
 
 const server = express()
 
 server.use(express.json())
 
-server.use('/api/tasks', tasksRoutes)
+server.use('/api/v1/tasks', tasksRoutes)
 
 if (process.env.NODE_ENV === 'production') {
   server.use(express.static(Path.resolve('public')))
