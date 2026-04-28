@@ -23,7 +23,7 @@ export async function addTask(newTask: Omit<Task, 'id'>): Promise<Task> {
     return res.body
 }   
 
-export async function updateTask(id: number, updatedTask: Omit<Task, 'id'>): Promise<Task> {
+export async function updateTask(id: number,updatedTask: Partial<Omit<Task, 'id'>>,): Promise<Task> {
 
     const res =await request.patch  (`${rootUrl}/${id}`).send(updatedTask)
 
