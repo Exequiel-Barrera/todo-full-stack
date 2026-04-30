@@ -379,3 +379,44 @@ html .clear-completed:active {
     bottom: 10px;
   }
 }
+.completed span {
+  text-decoration: line-through; color:#b83f45;
+  opacity: 0.6;
+}
+.add-todo-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.priority-select {
+  height: 45px;
+  padding: 0 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  background: white;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.task-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.priority {
+  font-size: 13px;
+  color: #777;
+}
+
+.completed .task-title {
+  text-decoration: line-through;
+  opacity: 0.5;
+}

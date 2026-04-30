@@ -41,38 +41,44 @@ function App() {
   return (
     <>
       <header className="header">
-        <h1>todos</h1>
+        <h1>Tasks Organizer</h1>
         <AddTodo />
       </header>
 
       <section className="main">
-        <ul>
-          {tasks?.map((task) => (
-            <li key={task.id} className={task.completed ? 'completed' : ''}>
-              <input
-                type="checkbox"
-                checked={task.completed}
-                onChange={() =>
-                  updateTaskMutation.mutate({
-                    id: task.id,
-                    completed: !task.completed,
-                  })
-                }
-              />
+  <ul className="todo-list">
+    {tasks?.map((task) => (
+      <li key={task.id} className={task.completed ? 'completed' : ''}>
+        <div className="view task-row">
+          <input
+            className="toggle"
+            type="checkbox"
+            checked={task.completed}
+            onChange={() =>
+              updateTaskMutation.mutate({
+                id: task.id,
+                completed: !task.completed,
+              })
+            }
+          />
 
-              <span>
-                {task.title} (priority: {task.priority})
-              </span>
+          <label className="task-title">
+            {task.title}
+            <span className="priority">Priority: {task.priority}</span>
+          </label>
 
-              <button onClick={() => deleteTaskMutation.mutate(task.id)}>
-                Delete
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
+          <button
+            className="destroy"
+            onClick={() => deleteTaskMutation.mutate(task.id)}
+            aria-label="Delete task"
+          />
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
 
-      <footer className="footer"></footer>
+      {/* footer removed */}
     </>
   )
 }
