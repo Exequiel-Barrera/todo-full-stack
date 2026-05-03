@@ -40,10 +40,10 @@ function App() {
 
   return (
     <>
-      <header className="header">
-        <h1>Tasks Organizer</h1>
+     <header className="header">
+       <h1 className="app-title">My Task Manager</h1>
         <AddTodo />
-      </header>
+     </header>
 
       <section className="main">
   <ul className="todo-list">
