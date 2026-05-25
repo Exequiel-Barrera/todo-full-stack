@@ -31,41 +31,45 @@ function AddTodo() {
 
   return (
     <form className="add-todo-form" onSubmit={handleSubmit}>
-      <label htmlFor="task-title" className="visually-hidden">
-        Task title
-      </label>
+  <div className="form-group">
+    <label htmlFor="task-title">Task title</label>
 
-      <input
-        id="task-title"
-        className="new-todo"
-        type="text"
-        placeholder="What needs to be done?"
-        autoFocus
-        value={title}
-        onChange={(event) => setTitle(event.target.value)}
-        disabled={addTaskMutation.isPending}
-      />
+    <input
+      id="task-title"
+      className="new-todo"
+      type="text"
+      placeholder="What needs to be done?"
+      autoFocus
+      value={title}
+      onChange={(event) => setTitle(event.target.value)}
+      disabled={addTaskMutation.isPending}
+    />
+  </div>
 
-      <label htmlFor="task-priority" className="visually-hidden">
-        Task priority
-      </label>
+  <div className="form-group">
+    <label htmlFor="task-priority">Priority</label>
 
-      <select
-        id="task-priority"
-        className="priority-select"
-        value={priority}
-        onChange={(event) => setPriority(Number(event.target.value))}
-        disabled={addTaskMutation.isPending}
-      >
-        <option value={1}>Low priority</option>
-        <option value={2}>Medium priority</option>
-        <option value={3}>High priority</option>
-      </select>
+    <select
+      id="task-priority"
+      className="priority-select"
+      value={priority}
+      onChange={(event) => setPriority(Number(event.target.value))}
+      disabled={addTaskMutation.isPending}
+    >
+      <option value={1}>Low priority</option>
+      <option value={2}>Medium priority</option>
+      <option value={3}>High priority</option>
+    </select>
+  </div>
 
-      <button type="submit" className="add-button" disabled={addTaskMutation.isPending}>
-        Add Task
-      </button>
-    </form>
+  <button
+    type="submit"
+    className="add-button"
+    disabled={addTaskMutation.isPending}
+  >
+    Add Task
+  </button>
+</form>
   )
 }
 

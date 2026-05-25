@@ -163,7 +163,8 @@ body {
 
 .completed .task-title {
   text-decoration: line-through;
-  opacity: 0.5;
+  opacity: 0.75;
+  color: #6b7280;
 }
 
 .completed .priority {
@@ -233,24 +234,30 @@ body {
 }
 
 .add-button {
-  padding: 0 24px;
-  border: none;
-  border-radius: 16px;
-  font-size: 20px;
-  cursor: pointer;
-}
-.add-button {
   height: 60px;
   min-width: 140px;
   padding: 0 24px;
   border: none;
   border-radius: 10px;
-  background: #3b82f6;
+  background: #2563eb;
   color: white;
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
+}
+
+.add-button:hover {
+  background: #1d4ed8;
+}
+
+.add-button:focus {
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.35);
+}
+
+.add-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .add-button:hover {
@@ -264,4 +271,15 @@ body {
 .add-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
 }
