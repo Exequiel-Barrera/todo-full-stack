@@ -43,7 +43,7 @@ export default {
     client: 'sqlite3',
     useNullAsDefault: true,
     connection: {
-      filename: '/app/storage/prod.sqlite3',
+      filename: '/var/data/prod.sqlite3',
     },
     migrations: {
       directory: Path.join(rootDir, 'server/db/migrations'),
