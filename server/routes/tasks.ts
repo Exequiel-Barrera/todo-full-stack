@@ -4,13 +4,14 @@ import * as db from '../db/tasks.ts'
 const router = express.Router();
 
 router.get('/', async (req, res) => {
-    try {
-        const tasks = await db.getAllTasks();
-        res.json(tasks);
-    } catch (error) {
-        res.status(500).json({ error: 'Failed to fetch tasks' });
-    }
-});
+  try {
+    const tasks = await db.getAllTasks()
+    res.json(tasks)
+  } catch (error) {
+    console.error(error)
+    res.status(500).json({ error: 'Failed to fetch tasks' })
+  }
+})
 
 router.post('/', async (req, res) => {  
     try {
